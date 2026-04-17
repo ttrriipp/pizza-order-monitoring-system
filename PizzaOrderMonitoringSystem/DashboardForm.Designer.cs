@@ -77,7 +77,7 @@
             this.btnProcessOrder.BackColor = System.Drawing.Color.Firebrick;
             this.btnProcessOrder.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnProcessOrder.ForeColor = System.Drawing.Color.White;
-            this.btnProcessOrder.Location = new System.Drawing.Point(748, 31);
+            this.btnProcessOrder.Location = new System.Drawing.Point(1008, 31);
             this.btnProcessOrder.Name = "btnProcessOrder";
             this.btnProcessOrder.Size = new System.Drawing.Size(130, 38);
             this.btnProcessOrder.TabIndex = 2;
@@ -87,7 +87,7 @@
             // 
             // btnInventory
             // 
-            this.btnInventory.Location = new System.Drawing.Point(748, 75);
+            this.btnInventory.Location = new System.Drawing.Point(1008, 75);
             this.btnInventory.Name = "btnInventory";
             this.btnInventory.Size = new System.Drawing.Size(130, 34);
             this.btnInventory.TabIndex = 3;
@@ -97,7 +97,7 @@
             // 
             // btnSales
             // 
-            this.btnSales.Location = new System.Drawing.Point(748, 115);
+            this.btnSales.Location = new System.Drawing.Point(1008, 115);
             this.btnSales.Name = "btnSales";
             this.btnSales.Size = new System.Drawing.Size(130, 34);
             this.btnSales.TabIndex = 4;
@@ -109,7 +109,7 @@
             // 
             this.salesChart.Location = new System.Drawing.Point(35, 211);
             this.salesChart.Name = "salesChart";
-            this.salesChart.Size = new System.Drawing.Size(560, 327);
+            this.salesChart.Size = new System.Drawing.Size(660, 327);
             this.salesChart.TabIndex = 5;
             // 
             // dgvLowStock
@@ -119,7 +119,7 @@
             this.dgvLowStock.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvLowStock.BackgroundColor = System.Drawing.Color.White;
             this.dgvLowStock.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgvLowStock.Location = new System.Drawing.Point(614, 211);
+            this.dgvLowStock.Location = new System.Drawing.Point(718, 211);
             this.dgvLowStock.MultiSelect = false;
             this.dgvLowStock.Name = "dgvLowStock";
             this.dgvLowStock.ReadOnly = true;
@@ -127,16 +127,16 @@
             this.dgvLowStock.RowHeadersWidth = 51;
             this.dgvLowStock.RowTemplate.Height = 24;
             this.dgvLowStock.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvLowStock.Size = new System.Drawing.Size(277, 327);
+            this.dgvLowStock.Size = new System.Drawing.Size(420, 327);
             this.dgvLowStock.TabIndex = 6;
             // 
             // pnlAlert
             // 
             this.pnlAlert.Controls.Add(this.lblAlertTitle);
             this.pnlAlert.Controls.Add(this.lblAlertMessage);
-            this.pnlAlert.Location = new System.Drawing.Point(614, 160);
+            this.pnlAlert.Location = new System.Drawing.Point(718, 160);
             this.pnlAlert.Name = "pnlAlert";
-            this.pnlAlert.Size = new System.Drawing.Size(264, 45);
+            this.pnlAlert.Size = new System.Drawing.Size(420, 45);
             this.pnlAlert.TabIndex = 7;
             // 
             // lblAlertTitle
@@ -228,7 +228,7 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(13F, 32F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.SeaShell;
-            this.ClientSize = new System.Drawing.Size(914, 570);
+            this.ClientSize = new System.Drawing.Size(1170, 570);
             this.Controls.Add(this.cardOrders);
             this.Controls.Add(this.cardRevenue);
             this.Controls.Add(this.pnlAlert);

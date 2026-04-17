@@ -69,6 +69,7 @@ namespace PizzaOrderMonitoringSystem
                     ReorderLevel = item.ReorderLevel
                 })
                 .ToList();
+            ConfigureLowStockGrid();
 
             pnlAlert.BackColor = snapshot.LowStockItems.Count > 0 ? Color.MistyRose : Color.Honeydew;
             lblAlertTitle.Text = snapshot.LowStockItems.Count > 0 ? "Low Stock Alert" : "Stock Status";
@@ -132,6 +133,24 @@ namespace PizzaOrderMonitoringSystem
                     MinLimit = 0
                 }
             };
+        }
+
+        private void ConfigureLowStockGrid()
+        {
+            if (dgvLowStock.Columns.Count < 4)
+            {
+                return;
+            }
+
+            dgvLowStock.Columns["Name"].HeaderText = "Name";
+            dgvLowStock.Columns["Category"].HeaderText = "Category";
+            dgvLowStock.Columns["Stock"].HeaderText = "Stock";
+            dgvLowStock.Columns["ReorderLevel"].HeaderText = "Reorder Level";
+
+            dgvLowStock.Columns["Name"].FillWeight = 36;
+            dgvLowStock.Columns["Category"].FillWeight = 28;
+            dgvLowStock.Columns["Stock"].FillWeight = 18;
+            dgvLowStock.Columns["ReorderLevel"].FillWeight = 18;
         }
 
         private void btnProcessOrder_Click(object sender, EventArgs e)
