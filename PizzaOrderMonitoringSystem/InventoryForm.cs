@@ -134,17 +134,7 @@ namespace PizzaOrderMonitoringSystem
 
         private void ShowLowStockMessage(System.Collections.Generic.List<IngredientRecord> lowStockItems)
         {
-            if (lowStockItems.Count == 0)
-            {
-                return;
-            }
-
-            MessageBox.Show(
-                this,
-                "Low stock ingredients: " + string.Join(", ", lowStockItems.Select(item => item.Name)),
-                "Low Stock Alert",
-                MessageBoxButtons.OK,
-                MessageBoxIcon.Warning);
+            LowStockNotification.Show(lowStockItems);
         }
     }
 }

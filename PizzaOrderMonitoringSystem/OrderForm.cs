@@ -105,15 +105,7 @@ namespace PizzaOrderMonitoringSystem
 
                 MessageBox.Show(this, "Order #" + result.OrderId + " completed successfully.", "Order Completed", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
-                if (result.LowStockItems.Count > 0)
-                {
-                    MessageBox.Show(
-                        this,
-                        "Low stock ingredients: " + string.Join(", ", result.LowStockItems.Select(item => item.Name)),
-                        "Low Stock Alert",
-                        MessageBoxButtons.OK,
-                        MessageBoxIcon.Warning);
-                }
+                LowStockNotification.Show(result.LowStockItems);
 
                 _items.Clear();
                 txtCustomerName.Clear();

@@ -29,15 +29,12 @@
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
-            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea2 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
-            System.Windows.Forms.DataVisualization.Charting.Legend legend2 = new System.Windows.Forms.DataVisualization.Charting.Legend();
-            System.Windows.Forms.DataVisualization.Charting.Series series2 = new System.Windows.Forms.DataVisualization.Charting.Series();
             this.lblWelcome = new System.Windows.Forms.Label();
             this.lblRole = new System.Windows.Forms.Label();
             this.btnProcessOrder = new System.Windows.Forms.Button();
             this.btnInventory = new System.Windows.Forms.Button();
             this.btnSales = new System.Windows.Forms.Button();
-            this.salesChart = new System.Windows.Forms.DataVisualization.Charting.Chart();
+            this.salesChart = new LiveChartsCore.SkiaSharpView.WinForms.CartesianChart();
             this.dgvLowStock = new System.Windows.Forms.DataGridView();
             this.pnlAlert = new System.Windows.Forms.Panel();
             this.lblAlertTitle = new System.Windows.Forms.Label();
@@ -49,7 +46,6 @@
             this.cardOrders = new System.Windows.Forms.Panel();
             this.lblOrdersCaption = new System.Windows.Forms.Label();
             this.lblOrdersValue = new System.Windows.Forms.Label();
-            ((System.ComponentModel.ISupportInitialize)(this.salesChart)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvLowStock)).BeginInit();
             this.pnlAlert.SuspendLayout();
             this.cardRevenue.SuspendLayout();
@@ -111,19 +107,8 @@
             // 
             // salesChart
             // 
-            chartArea2.AxisX.Interval = 1D;
-            chartArea2.Name = "ChartArea1";
-            this.salesChart.ChartAreas.Add(chartArea2);
-            legend2.Enabled = false;
-            legend2.Name = "Legend1";
-            this.salesChart.Legends.Add(legend2);
             this.salesChart.Location = new System.Drawing.Point(35, 211);
             this.salesChart.Name = "salesChart";
-            series2.ChartArea = "ChartArea1";
-            series2.Color = System.Drawing.Color.Firebrick;
-            series2.Legend = "Legend1";
-            series2.Name = "Orders";
-            this.salesChart.Series.Add(series2);
             this.salesChart.Size = new System.Drawing.Size(560, 327);
             this.salesChart.TabIndex = 5;
             // 
@@ -260,7 +245,6 @@
             this.Text = "Dashboard";
             this.FormClosed += new System.Windows.Forms.FormClosedEventHandler(this.DashboardForm_FormClosed);
             this.Load += new System.EventHandler(this.DashboardForm_Load);
-            ((System.ComponentModel.ISupportInitialize)(this.salesChart)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvLowStock)).EndInit();
             this.pnlAlert.ResumeLayout(false);
             this.pnlAlert.PerformLayout();
@@ -280,7 +264,7 @@
         private System.Windows.Forms.Button btnProcessOrder;
         private System.Windows.Forms.Button btnInventory;
         private System.Windows.Forms.Button btnSales;
-        private System.Windows.Forms.DataVisualization.Charting.Chart salesChart;
+        private LiveChartsCore.SkiaSharpView.WinForms.CartesianChart salesChart;
         private System.Windows.Forms.DataGridView dgvLowStock;
         private System.Windows.Forms.Panel pnlAlert;
         private System.Windows.Forms.Label lblAlertTitle;

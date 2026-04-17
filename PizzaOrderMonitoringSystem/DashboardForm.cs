@@ -1,8 +1,13 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
-using System.Windows.Forms.DataVisualization.Charting;
+using LiveChartsCore;
+using LiveChartsCore.Measure;
+using LiveChartsCore.SkiaSharpView;
+using LiveChartsCore.SkiaSharpView.Painting;
+using SkiaSharp;
 
 namespace PizzaOrderMonitoringSystem
 {
@@ -71,13 +76,62 @@ namespace PizzaOrderMonitoringSystem
                 ? string.Format("{0} ingredient(s) need restocking.", snapshot.LowStockItems.Count)
                 : "Inventory levels are healthy.";
 
-            salesChart.Series[0].Points.Clear();
-            foreach (ProductSalesPoint point in snapshot.TopProducts)
+            UpdateSalesChart(snapshot.TopProducts);
+        }
+
+        private void UpdateSalesChart(IReadOnlyList<ProductSalesPoint> topProducts)
+        {
+            if (topProducts == null || topProducts.Count == 0)
             {
-                DataPoint dataPoint = salesChart.Series[0].Points.Add(point.QuantitySold);
-                dataPoint.AxisLabel = point.ProductName;
-                dataPoint.Label = point.QuantitySold.ToString();
+                salesChart.Series = Array.Empty<ISeries>();
+                salesChart.XAxes = new Axis[] { new Axis() };
+                salesChart.YAxes = new Axis[] { new Axis() };
+                return;
             }
+
+            string[] labels = topProducts.Select(p => p.ProductName).ToArray();
+            SKColor[] palette = new SKColor[]
+            {
+                SKColors.Firebrick,
+                SKColors.SteelBlue,
+                SKColors.SeaGreen,
+                SKColors.DarkOrange,
+                SKColors.MediumPurple,
+                SKColors.Goldenrod
+            };
+
+            List<ISeries> series = new List<ISeries>();
+            for (int i = 0; i < topProducts.Count; i++)
+            {
+                int[] values = new int[topProducts.Count];
+                values[i] = topProducts[i].QuantitySold;
+
+                series.Add(new ColumnSeries<int>
+                {
+                    Name = topProducts[i].ProductName,
+                    Values = values,
+                    Fill = new SolidColorPaint(palette[i % palette.Length]),
+                    MaxBarWidth = 48
+                });
+            }
+
+            salesChart.LegendPosition = LegendPosition.Hidden;
+            salesChart.Series = series.ToArray();
+            salesChart.XAxes = new Axis[]
+            {
+                new Axis
+                {
+                    Labels = labels,
+                    LabelsRotation = -20
+                }
+            };
+            salesChart.YAxes = new Axis[]
+            {
+                new Axis
+                {
+                    MinLimit = 0
+                }
+            };
         }
 
         private void btnProcessOrder_Click(object sender, EventArgs e)
