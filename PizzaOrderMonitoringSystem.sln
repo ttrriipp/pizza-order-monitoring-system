@@ -1,0 +1,24 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PizzaOrderMonitoringSystem", "PizzaOrderMonitoringSystem\PizzaOrderMonitoringSystem.csproj", "{A8392CCB-AA8F-4AB6-B5AF-61A74468AEDE}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|x64 = Debug|x64
+		Release|x64 = Release|x64
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{A8392CCB-AA8F-4AB6-B5AF-61A74468AEDE}.Debug|x64.ActiveCfg = Debug|x64
+		{A8392CCB-AA8F-4AB6-B5AF-61A74468AEDE}.Debug|x64.Build.0 = Debug|x64
+		{A8392CCB-AA8F-4AB6-B5AF-61A74468AEDE}.Release|x64.ActiveCfg = Release|x64
+		{A8392CCB-AA8F-4AB6-B5AF-61A74468AEDE}.Release|x64.Build.0 = Release|x64
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	ExtensibilityGlobals = postSolution
+		SolutionGuid = {C0C52371-38E9-406E-9AC5-D547F837CE58}
+	EndGlobalSection
+EndGlobal
